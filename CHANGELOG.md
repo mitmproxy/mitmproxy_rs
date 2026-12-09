@@ -1,6 +1,7 @@
 ## Unreleased: mitmproxy_rs next
 
 - Drop support for Intel macOS (x86_64); only Apple Silicon (arm64) wheels are built for macOS.
+- macOS: Exclude IPsec traffic (UDP 500/4500) from the redirector so local mode no longer breaks new IPsec VPN connections.
 
 
 ## 14 November 2026: mitmproxy_rs 0.12.16

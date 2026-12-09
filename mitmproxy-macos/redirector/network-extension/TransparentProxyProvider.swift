@@ -69,6 +69,21 @@ class TransparentProxyProvider: NETransparentProxyProvider {
                 direction: .outbound
             )
         ]
+        // IPsec VPN clients (IKE on UDP 500, NAT-T on UDP 4500) must never reach handleNewFlow:
+        // flows we decline there (`return false`) can still be torn down by macOS, which breaks
+        // new VPN connections while the redirector is active. Excluded flows bypass the provider entirely.
+        proxySettings.excludedNetworkRules = ["0.0.0.0", "::"].flatMap { address in
+            ["500", "4500"].map { port in
+                NENetworkRule(
+                    remoteNetwork: NWHostEndpoint(hostname: address, port: port),
+                    remotePrefix: 0,
+                    localNetwork: nil,
+                    localPrefix: 0,
+                    protocol: .UDP,
+                    direction: .outbound
+                )
+            }
+        }
 
         try await setTunnelNetworkSettings(proxySettings)
         log.debug("Applied. Proxy start complete.")
