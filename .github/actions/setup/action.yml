@@ -5,8 +5,6 @@ inputs:
     description: 'Rust version'
     required: true
     default: 'stable'
-  extra-targets:
-    description: 'Extra Rust targets'
   toolchain-args:
     description: 'Extra args for `rustup toolchain`'
 runs:
@@ -19,9 +17,6 @@ runs:
       run: rustup toolchain install nightly --component rust-src
       shell: bash
     - run: rustup default ${{ inputs.rust-version }}
-      shell: bash
-    - if: inputs.extra-targets
-      run: rustup target add ${{ inputs.extra-targets }}
       shell: bash
     - uses: mhils/workflows/rust-cache@e6b54c0368640a2201137f00272b978b51d26268
       with:

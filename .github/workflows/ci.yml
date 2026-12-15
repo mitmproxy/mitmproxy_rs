@@ -77,17 +77,13 @@ jobs:
           - name: linux-arm64
             os: ubuntu-24.04-arm
             args: --compatibility manylinux2014 --zig
-          - name: macos-universal
+          - name: macos-arm64
             os: macos-latest
-            target: aarch64-apple-darwin x86_64-apple-darwin
-            args: --target universal2-apple-darwin
     runs-on: ${{ matrix.os }}
     name: build mitmproxy-rs (${{ matrix.name }})
     steps:
       - uses: mhils/workflows/checkout@589b2878317d2d57c315c5825f9a1cfe9c76a7c3
       - uses: ./.github/actions/setup
-        with:
-          extra-targets: ${{ matrix.target }}
 
       - if: runner.os == 'Linux'
         name: Install maturin[zig] from PyPI
@@ -160,14 +156,9 @@ jobs:
     steps:
       - uses: mhils/workflows/checkout@589b2878317d2d57c315c5825f9a1cfe9c76a7c3
       - uses: ./.github/actions/setup
-        with:
-          extra-targets: aarch64-apple-darwin x86_64-apple-darwin
       - uses: install-pinned/build@439a2392b849de52ca9643081486007a1f4136f2
 
-      - run: |
-          cargo build --release --package macos-certificate-truster --target x86_64-apple-darwin
-          cargo build --release --package macos-certificate-truster --target aarch64-apple-darwin
-          lipo -create -output target/release/macos-certificate-truster target/x86_64-apple-darwin/release/macos-certificate-truster target/aarch64-apple-darwin/release/macos-certificate-truster
+      - run: cargo build --release --package macos-certificate-truster
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: macos-app
