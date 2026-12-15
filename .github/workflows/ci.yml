@@ -91,7 +91,7 @@ jobs:
 
       - if: runner.os == 'Linux'
         name: Install maturin[zig] from PyPI
-        uses: install-pinned/maturin-with-zig@b10cdafc5d601c9f081acd683e4d9e2cb3538528
+        uses: install-pinned/maturin-with-zig@6162eaa60e91dfd12efd8be1a8b029da54f06aa9
       - if: runner.os != 'Linux'
         name: Install maturin from PyPI
         uses: install-pinned/maturin@499d31ac84c34c8a405f267c9cb60fa7d5592e62
@@ -107,7 +107,7 @@ jobs:
       - if: contains(matrix.args, 'sdist')
         run: pip install --no-dependencies target/wheels/*.tar.gz
 
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: wheels-${{ matrix.name }}
           path: target/wheels
@@ -132,7 +132,7 @@ jobs:
           APPLE_PROVISIONING_PROFILE_EXT: ${{ secrets.APPLE_PROVISIONING_PROFILE_EXT }}
           APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
 
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: macos-app
           path: mitmproxy-macos/redirector/dist/
@@ -143,12 +143,12 @@ jobs:
     steps:
       - uses: mhils/workflows/checkout@589b2878317d2d57c315c5825f9a1cfe9c76a7c3
       - uses: ./.github/actions/setup
-      - uses: install-pinned/build@9ff7470d36ff1790990e7c6f16201bc35bfe9a73
+      - uses: install-pinned/build@439a2392b849de52ca9643081486007a1f4136f2
 
       - run: cargo build --release --package windows-redirector
 
       - run: python -m build --wheel ./mitmproxy-windows --outdir target/wheels/
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: wheels-os-windows
           path: target/wheels
@@ -162,19 +162,19 @@ jobs:
       - uses: ./.github/actions/setup
         with:
           extra-targets: aarch64-apple-darwin x86_64-apple-darwin
-      - uses: install-pinned/build@9ff7470d36ff1790990e7c6f16201bc35bfe9a73
+      - uses: install-pinned/build@439a2392b849de52ca9643081486007a1f4136f2
 
       - run: |
           cargo build --release --package macos-certificate-truster --target x86_64-apple-darwin
           cargo build --release --package macos-certificate-truster --target aarch64-apple-darwin
           lipo -create -output target/release/macos-certificate-truster target/x86_64-apple-darwin/release/macos-certificate-truster target/aarch64-apple-darwin/release/macos-certificate-truster
-      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: macos-app
           path: mitmproxy-macos/redirector/dist/
 
       - run: python -m build --wheel ./mitmproxy-macos --outdir target/wheels/
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: wheels-os-macos
           path: target/wheels
@@ -195,12 +195,12 @@ jobs:
       - uses: mhils/workflows/checkout@589b2878317d2d57c315c5825f9a1cfe9c76a7c3
       - uses: ./.github/actions/setup
       - name: Install maturin[zig] from PyPI
-        uses: install-pinned/maturin-with-zig@b10cdafc5d601c9f081acd683e4d9e2cb3538528
+        uses: install-pinned/maturin-with-zig@6162eaa60e91dfd12efd8be1a8b029da54f06aa9
       - run: maturin build --release ${{ matrix.args }}
         working-directory: ./mitmproxy-linux
       - run: test -f target/wheels/*-py3-none-*.whl  # ensure we have a universal wheel
 
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: wheels-os-${{ matrix.name }}
           path: target/wheels
@@ -211,7 +211,7 @@ jobs:
     steps:
       - uses: mhils/workflows/checkout@589b2878317d2d57c315c5825f9a1cfe9c76a7c3
       - uses: ./.github/actions/setup
-      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: wheels-os-linux-x86_64
           path: target/wheels

@@ -22,8 +22,8 @@ jobs:
       # TODO: This should ideally just reuse the main CI artifacts.
       - uses: mhils/workflows/checkout@589b2878317d2d57c315c5825f9a1cfe9c76a7c3
       - uses: ./.github/actions/setup
-      - uses: install-pinned/maturin-with-zig@b10cdafc5d601c9f081acd683e4d9e2cb3538528
-      - uses: install-pinned/mypy@ca797a92cfcf502e7c9f5d37f8d2d276778d2774
+      - uses: install-pinned/maturin-with-zig@6162eaa60e91dfd12efd8be1a8b029da54f06aa9
+      - uses: install-pinned/mypy@bee61114e06465b99cd1d4ca2c444c362481eca2
       - uses: install-pinned/pdoc@f06d2d4ffa04927fd830d36f5bafba15f02f3932
 
       - run: maturin build --features docs,pyo3/extension-module
