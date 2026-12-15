@@ -1,5 +1,7 @@
 ## Unreleased: mitmproxy_rs next
 
+- Drop support for Intel macOS (x86_64); only Apple Silicon (arm64) wheels are built for macOS.
+
 
 ## 14 November 2026: mitmproxy_rs 0.12.16
 
