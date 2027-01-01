@@ -22,9 +22,9 @@ jobs:
       # TODO: This should ideally just reuse the main CI artifacts.
       - uses: mhils/workflows/checkout@589b2878317d2d57c315c5825f9a1cfe9c76a7c3
       - uses: ./.github/actions/setup
-      - uses: install-pinned/maturin-with-zig@6162eaa60e91dfd12efd8be1a8b029da54f06aa9
-      - uses: install-pinned/mypy@bee61114e06465b99cd1d4ca2c444c362481eca2
-      - uses: install-pinned/pdoc@f06d2d4ffa04927fd830d36f5bafba15f02f3932
+      - uses: install-pinned/maturin-with-zig@7f995bfcef88506fbae6744f85878c69a0fec4ab
+      - uses: install-pinned/mypy@1d2cfff7175a6516c68775e29fe8b4ebcf3cf6cc
+      - uses: install-pinned/pdoc@8fc571c3f08098e0653487ed7ac3c38709fcfec7
 
       - run: maturin build --features docs,pyo3/extension-module
         working-directory: ./mitmproxy-rs
